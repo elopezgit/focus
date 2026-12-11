@@ -564,6 +564,123 @@ a { color: inherit; text-decoration: none; }
 .toast svg { flex: 0 0 auto; width: 17px; height: 17px; color: var(--brand-deep); }
 .toast span { min-width: 0; }
 
+/* ============ Modal de alias copiado ============ */
+.copied {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(2, 6, 5, 0.7);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.copied.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.copied__box {
+  width: min(300px, 100%);
+  padding: 26px 22px 22px;
+  text-align: center;
+  background: linear-gradient(180deg, #101a18, #0b1211);
+  border: 1px solid rgba(27, 232, 195, 0.45);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(27, 232, 195, 0.18);
+  transform: scale(0.92) translateY(10px);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.copied.is-visible .copied__box { transform: none; }
+
+.copied__check {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(27, 232, 195, 0.14);
+  border: 1.5px solid var(--brand);
+  box-shadow: 0 0 24px rgba(27, 232, 195, 0.35);
+}
+.copied__check svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.copied__check path {
+  stroke-dasharray: 26;
+  stroke-dashoffset: 26;
+}
+/* Las animaciones se declaran solo con .is-visible para que
+   se reproduzcan cada vez que el modal se abre */
+.copied.is-visible .copied__check {
+  animation: checkPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.copied.is-visible .copied__check path {
+  animation: checkDraw 0.4s 0.15s ease forwards;
+}
+
+.copied__title {
+  margin: 0;
+  font-family: "Anton", "Arial Black", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.copied__sub {
+  margin: 9px 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.copied__sub strong {
+  color: var(--brand);
+  font-size: 1.02rem;
+  letter-spacing: 0.02em;
+}
+
+.copied__ok {
+  margin-top: 18px;
+  padding: 9px 26px;
+  border: 1px solid rgba(27, 232, 195, 0.5);
+  border-radius: 8px;
+  background: rgba(27, 232, 195, 0.12);
+  color: var(--text);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background 0.2s, border-color 0.2s, transform 0.18s;
+}
+.copied__ok:hover {
+  background: rgba(27, 232, 195, 0.24);
+  border-color: var(--brand);
+  transform: translateY(-1px);
+}
+.copied__ok:active { transform: scale(0.97); }
+
+@keyframes checkPop {
+  from { transform: scale(0.4); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes checkDraw {
+  to { stroke-dashoffset: 0; }
+}
+
 /* ============ Entrance animation ============ */
 .topbar, .venue, .card, .footer {
   animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;

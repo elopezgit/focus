@@ -152,11 +152,46 @@ async function copyAlias(alias, button) {
   const iconSlot = button.querySelector("[data-copy]");
   iconSlot.innerHTML = ICONS.check;
   button.classList.add("is-copied");
-  showToast(`${word(alias.kind, "action")}: ${alias.value}`);
+  showCopiedModal(alias.value, alias.kind);
   setTimeout(() => {
     iconSlot.innerHTML = ICONS.copy;
     button.classList.remove("is-copied");
   }, 1800);
+}
+
+let copiedTimer;
+function showCopiedModal(value, kind) {
+  const modal = $("copiedModal");
+  $("copiedTitle").textContent = `¡${word(kind, "action")}!`;
+  $("copiedValue").textContent = value;
+  modal.classList.add("is-visible");
+  modal.removeAttribute("aria-hidden");
+  const ok = $("copiedOk");
+  if (ok) ok.focus({ preventScroll: true });
+  clearTimeout(copiedTimer);
+  copiedTimer = setTimeout(hideCopiedModal, 2800);
+}
+
+function hideCopiedModal() {
+  const modal = $("copiedModal");
+  clearTimeout(copiedTimer);
+  modal.classList.remove("is-visible");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+function initCopiedModal() {
+  const modal = $("copiedModal");
+  if (!modal) return;
+  const ok = $("copiedOk");
+  if (ok) ok.addEventListener("click", hideCopiedModal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) hideCopiedModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.classList.contains("is-visible")) {
+      hideCopiedModal();
+    }
+  });
 }
 
 function initSplash() {
@@ -196,3 +231,4 @@ function initSplash() {
 
 render();
 initSplash();
+initCopiedModal();
