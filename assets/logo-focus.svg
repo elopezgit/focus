@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Focus Fitness">
+  <defs>
+    <clipPath id="marco">
+      <rect width="512" height="512"/>
+    </clipPath>
+  </defs>
+
+  <!-- Fondo negro del logo real -->
+  <rect width="512" height="512" fill="#050807"/>
+
+  <g clip-path="url(#marco)">
+    <!-- Marco inclinado, abierto en la base para FITNESS -->
+    <g fill="none" stroke="#1BE8C3" stroke-width="15" stroke-linecap="square">
+      <path d="M84 368 L78 138 L452 110 L452 394 L344 391"/>
+      <path d="M84 368 L172 372"/>
+    </g>
+
+    <!-- FOCUS -->
+    <text x="266" y="296" text-anchor="middle" textLength="352" lengthAdjust="spacingAndGlyphs"
+          font-family="'Arial Black', 'Impact', sans-serif" font-weight="900" font-size="150"
+          fill="#1BE8C3" transform="rotate(-2.5 266 260)">FOCUS</text>
+
+    <!-- FITNESS con filetes -->
+    <text x="258" y="392" text-anchor="middle" textLength="150" lengthAdjust="spacingAndGlyphs"
+          font-family="'Arial Narrow', 'Franklin Gothic Medium', sans-serif" font-weight="700"
+          font-size="38" fill="#1BE8C3" transform="rotate(-2 258 388)">FITNESS</text>
+    <g stroke="#1BE8C3" stroke-width="6">
+      <path d="M186 376 L196 377"/>
+      <path d="M320 381 L332 382"/>
+    </g>
+  </g>
+</svg>
