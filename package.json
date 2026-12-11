@@ -2,7 +2,7 @@
   "name": "focus-fitness-web",
   "version": "1.0.0",
   "private": true,
-  "description": "Focus Fitness: reseñas de Google y propinas por alias de Mercado Pago",
+  "description": "Focus Fitness: reseñas de Google y pago con alias de Mercado Pago",
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js"

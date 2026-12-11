@@ -1,6 +1,6 @@
 /* ================================================================
    Configuración única de Focus Fitness (sin perfiles individuales).
-   El alias del equipo es el único dato de propina y no se modifica.
+   La web tiene dos acciones: dejar la reseña y pagar con alias.
    ================================================================ */
 const SITE = {
   reviewUrl: "https://share.google/HAegUnw1rmNI2N9YA",
@@ -8,7 +8,7 @@ const SITE = {
   thanks: "¡Gracias por entrenar con Focus!",
   aliases: [
     {
-      label: "Mercado Pago · equipo",
+      label: "Mercado Pago · pago",
       value: "focus.26.cp",
       kind: "alias",
       brand: "mp",
@@ -73,7 +73,7 @@ function render() {
   review.href = SITE.reviewUrl;
   $("reviewHint").textContent = SITE.reviewHint;
   $("thanksText").textContent = SITE.thanks;
-  document.title = "Focus Fitness · Reseñas y propinas";
+  document.title = "Focus Fitness · Reseñas y pagos";
 
   const list = $("aliases");
   list.replaceChildren();

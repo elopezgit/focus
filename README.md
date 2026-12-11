@@ -1,8 +1,8 @@
-# focus-fitness-web
+# focus
 
-Focus Fitness · Reseñas y propinas
+Focus Fitness · Reseñas y pagos
 
-Web app única para el equipo de Focus Fitness: sin perfiles individuales ni fotos de personas. Muestra la identidad real del gimnasio (logo y colores teal sobre negro), el acceso directo a la reseña de Google y el alias de Mercado Pago para dejar una propina.
+Web pensada para dos acciones: dejar la reseña de Google de Focus Fitness y pagar con el alias de Mercado Pago. Sin perfiles individuales ni fotos de personas. Muestra la identidad real del gimnasio (logo teal sobre negro).
 
 ## Verla
 
@@ -14,11 +14,11 @@ Luego entrar en `http://localhost:5174`. El servidor es propio y no requiere ins
 
 También se puede abrir `index.html` directamente, aunque el portapapeles funciona mejor sirviendo por HTTP.
 
-## Datos reales usados
+## Datos usados
 
 - **Nombre:** Focus Fitness.
 - **Reseñas:** [share.google/HAegUnw1rmNI2N9YA](https://share.google/HAegUnw1rmNI2N9YA) (ficha de Google del gimnasio).
-- **Propina:** alias de Mercado Pago `focus.26.cp`. **No se modifica.**
+- **Pago:** alias de Mercado Pago `focus.26.cp`. **No se modifica.**
 - **Paleta:** teal `#1be8c3` extraído del logo real, con acentos `#5ff5da` / `#0b8f78` y fondo negro `#050807`.
 - **Tipografías:** `Anton` (títulos, estilo condensed heavy como el logo), `Barlow` y `Barlow Condensed` (texto y etiquetas).
 
@@ -32,7 +32,7 @@ const SITE = {
   reviewHint: "Google Reviews · Focus Fitness",
   thanks: "¡Gracias por entrenar con Focus!",
   aliases: [
-    { label: "Mercado Pago · equipo", value: "focus.26.cp", kind: "alias", brand: "mp", tint: "#e7fff8", ink: "#04332a" }
+    { label: "Mercado Pago · pago", value: "focus.26.cp", kind: "alias", brand: "mp", tint: "#e7fff8", ink: "#04332a" }
   ]
 };
 ```
@@ -44,8 +44,8 @@ const SITE = {
 
 ## Comportamiento
 
-- Tocar la tarjeta del alias copia `focus.26.cp` y muestra una confirmación; el icono cambia a ✔. Si el navegador bloquea la copia, se selecciona el alias para copiarlo manualmente.
 - "Dejá tu reseña de Focus Fitness" abre el link de reseña de Google en una pestaña nueva.
+- Tocar la tarjeta del alias copia `focus.26.cp` y muestra una confirmación; el icono cambia a ✔. Si el navegador bloquea la copia, se selecciona el alias para copiarlo manualmente.
 - Splash de bienvenida con logo animado; se cierra sola, por clic, botón "Entrar" o teclado.
 - Diseño adaptable con áreas seguras para notch, soporte para `prefers-reduced-motion` y navegación por teclado.
 
@@ -58,5 +58,3 @@ const SITE = {
 - `package.json` — scripts del proyecto.
 - `netlify.toml` — cabeceras de seguridad para el despliegue.
 - `assets/logo-focus.svg` — logo de Focus Fitness (reproducción vectorial del logo real; reemplazable por el PNG oficial cuando se disponga).
-
-> Nota: este repositorio es una base nueva. El historial y el remoto del proyecto anterior (Nina Spa) se eliminaron a propósito.
